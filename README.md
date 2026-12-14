@@ -4,11 +4,11 @@
 
 Sou estudante de Engenharia de Computação. Criei este portfólio em React para apresentar minha trajetória, meus projetos e as tecnologias que estudo. A navegação é inspirada em Rick and Morty. Cada planeta abre uma seção, e o portal central leva à Cidadela.
 
-![Mapa estelar e perfil em uma tela de computador de 1440 pixels](docs/desktop.jpg)
+![Mapa estelar centralizado em uma tela de computador de 1440 pixels](docs/desktop.jpg)
 
 ## Experimente no celular
 
-<img src="docs/mobile.jpg" width="245" alt="Mapa estelar com o perfil abaixo em uma tela de 390 pixels" align="right">
+<img src="docs/mobile.jpg" width="245" alt="Mapa estelar centralizado em uma tela de 390 pixels" align="right">
 
 1. Toque em **Tecnologias** e selecione **React**. O planeta e o texto mudam juntos.
 2. Arraste o globo para girá-lo e ajuste o zoom. No computador, também é possível usar as setas com o globo em foco.
@@ -18,7 +18,7 @@ Sou estudante de Engenharia de Computação. Criei este portfólio em React para
 
 - **React e JSX** — `StarMap` cria a navegação. `Atlas` guarda a seleção com `useState` e envia o identificador para `Globe` por meio de uma prop.
 - **JavaScript e Canvas 2D** — `useRef` dá acesso ao canvas e `requestAnimationFrame` agenda o desenho do globo.
-- **CSS** — Grid e Flexbox reorganizam o mapa e o perfil conforme a largura da tela.
+- **CSS** — Grid e Flexbox mantêm os seis planetas centralizados em diferentes larguras de tela.
 - **Dados** — `useEffect` consulta a [API pública do GitHub](https://api.github.com/users/luisgomes777/repos?per_page=100). O código verifica a resposta e associa cada linguagem pela URL. Se a API falhar ou não informar a linguagem, o cartão mantém o link local. Edições de perfil ficam no navegador via `localStorage`.
 
 <br clear="right">
@@ -43,7 +43,7 @@ Na Vercel, use o preset **Other**, comando de build `npm run build` e saída `di
 
 | Teste em produção | Resultado |
 | --- | --- |
-| Tela de 1440 × 950 e 390 × 844 | Sem rolagem horizontal no início |
+| Tela de 1440 × 950 e 390 × 844 | Mapa centralizado e sem rolagem horizontal no início |
 | Mapa → Tecnologias → React | O painel exibiu React nas duas larguras |
 | Acesso direto a `/tecnologias` e `/github` | HTTP 200 e título da seção correta |
 | API do GitHub | Cinco cartões exibiram a linguagem no teste |

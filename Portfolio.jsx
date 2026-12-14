@@ -973,7 +973,7 @@ function Settings({ profile, save, page }) {
     </section>
   );
 }
-function Phone({ profile, update }) {
+function ProfileControls({ profile, update }) {
   const picker = useRef();
   function editProfile() {
     set(profile);
@@ -1090,55 +1090,6 @@ function Phone({ profile, update }) {
 .portrait dialog input,.portrait dialog textarea{width:100%;padding:10px;box-sizing:border-box;background:#081726;color:white;border:1px solid #54727a;border-radius:9px;font-size:16px}
 @media(max-width:930px){.portrait{order:-1}}
 `}</style>
-      <aside className="phone" aria-label="Foto e descrição">
-        <div className="glass">
-          <div
-            className="statusbar"
-            aria-hidden="true"
-            style={{ justifyContent: "center" }}
-          >
-            <i />
-          </div>
-          <div className="inside">
-            <div className="avatar">
-              {profile.pic ? (
-                <img src={profile.pic} alt="Foto de perfil" />
-              ) : (
-                <button
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    background: "transparent",
-                  }}
-                  onClick={() => picker.current.click()}
-                >
-                  ＋ Adicionar foto
-                </button>
-              )}
-            </div>
-            <strong
-              style={{
-                fontSize: 19,
-                lineHeight: 1.3,
-                letterSpacing: "0.04em",
-                color: "#dcffed",
-              }}
-            >
-              LUIS HENRIQUE
-              <br />
-              DA SILVA GOMES
-            </strong>
-            <p>{profile.bio}</p>
-          </div>
-          <div
-            className="homebar"
-            aria-hidden="true"
-            style={{ margin: "14px auto" }}
-          >
-            <span />
-          </div>
-        </div>
-      </aside>
       <input
         hidden
         ref={picker}
@@ -1717,7 +1668,7 @@ export default function Portfolio() {
         {skyCSS +
           labCSS +
           starFieldCSS +
-          ".rm{padding:28px 5vw 56px}\n.rm .wrap{max-width:1160px}\n.rm .zone{background:linear-gradient(120deg,#03091af7,#090d24dd);border:1px solid #89daea55}\n.rm .zone:after,.rm .zone:before{display:none}\n.rm .zone h1{font-size:clamp(44px,5.1vw,74px);text-shadow:0 3px #11263d,0 0 26px #51f6d324;line-height:1.08;margin:14px 0}\n.rm .zone .dim-tag{display:inline-flex;background:none;border:0;box-shadow:none;color:#baff53;padding:0;font:700 12px monospace;letter-spacing:1.8px;transform:none}\n.rm.starHome .zone[data-area=inicio]{background:linear-gradient(120deg,#040a1b52,#0c183889);box-shadow:inset 0 0 90px #367aac12,0 20px 60px #0005;padding:clamp(18px,2.5vw,34px)}\n.starHome .hero{display:grid;grid-template-columns:1.45fr 1fr;gap:24px}\n.starHome .hero-text{text-align:center}\n.rm.starHome .zone h1{color:#edffff;margin:10px 0 4px}\n.rm .hero .subtitle{font:400 clamp(16px,1.55vw,21px) Fredoka,sans-serif;color:#b8d9ed;margin:0 0 16px}\n.rm .zone .deck{background:none;padding:0}\n.rm .zone .starMap{margin:0 auto;aspect-ratio:1.18;max-width:550px;background:radial-gradient(ellipse,#42e5b21c,transparent 70%)}\n.rm .starMap a{font-size:clamp(13px,3.2cqw,17px);gap:8px}\n.rm .starMap a span{padding:4px 12px;border:1px solid #72cee461;box-shadow:0 3px 10px #0007}\n.rm .starMap a i,.rm .starMap a:nth-of-type(4) i{width:13cqw;box-shadow:inset 2px 2px 6px #ddffff90,inset -7px -6px 12px #0009,0 0 24px #63ddff55}\n.rm .starMap a:nth-of-type(4) i{background:radial-gradient(circle at 30% 22%,#fff7,transparent 38%,#0008 82%),var(--surface) center/cover;filter:hue-rotate(80deg)}\n.rm .starMap .mapSwirl{position:absolute;width:23%;left:38.5%;top:50%;transform:translateY(-50%);aspect-ratio:1;filter:drop-shadow(0 0 14px #7dff4499);pointer-events:auto;background:none;border:0;border-radius:50%;padding:0;cursor:pointer;box-shadow:none}\n.mapSwirl svg{animation:swirl137 30s linear infinite}\n@keyframes swirl137{to{transform:rotate(360deg)}}\n.rm .deck .place{font-size:15px;color:#c4dcec}\n.rm .portrait{max-width:300px}\n.rm .portrait .phone{height:495px;box-shadow:0 0 0 2px #182130,0 0 0 4px #81b7c0,inset 0 0 0 2px #51545a,0 18px 50px #010514,0 0 65px #32eec62b}\n.rm .phone .inside{padding:32px 14px 10px}\n.rm .phone .inside .avatar{aspect-ratio:1;border:1px solid #bdfff980;margin-bottom:19px}\n.rm .portrait>button{font-size:14px;padding:9px 12px;margin:8px 4px 0}\n.rm .portrait>button.go{display:block;margin:14px auto 0}\n.rm .portrait>button:not(.go){background:none;border:0;box-shadow:none;color:#bbd3e4}\n.rm .portrait>button:not(.go):hover{color:#baff53}\n.rm .scene article,.rm .hero-text>section:not(.atlas):not(.zone){border-radius:22px;background:#060e21da;padding:clamp(16px,2vw,30px);border:1px solid #7edef333;margin:16px 0}\n.rm .scene .place,.rm .bio,.rm .scene p{color:#dceaf7;line-height:1.65}\n.rm .scene .place{border-left:3px solid #acef5c;padding-left:16px}\n.rm .planets button{transition:transform .2s,background .2s}\n.rm .planets button:hover{transform:translateY(-4px);border-color:#acff60}\n.rm :is(a,button,input,canvas):focus-visible{outline:3px solid #e3ff7d;outline-offset:4px}\n.rm .landingNote{display:block;text-align:center}\n@media(max-width:840px){\n.starHome .hero{grid-template-columns:minmax(0,1fr)}\n.rm{padding:16px 4vw 42px}\n.rm .zone{padding:16px}\n.rm .zone .starMap{aspect-ratio:.98}\n.rm .starMap a span{padding:4px 7px}\n.rm .starMap a i,.rm .starMap a:nth-of-type(4) i{width:15cqw}\n.rm .zone h1{font-size:clamp(36px,9vw,56px)}\n.rm .zone .dim-tag{font-size:10px;letter-spacing:1px}\n.rm .jump a{font-size:15px;padding:10px}\n.rm .atlas h2{font-size:clamp(30px,8vw,52px)}\n.rm .portrait{max-width:min(94%,288px)}\n}\n@media(prefers-reduced-motion:reduce){.rm *,.rm *:before,.rm *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}\n"}
+          ".rm{padding:28px 5vw 56px}\n.rm .wrap{max-width:1160px}\n.rm .zone{background:linear-gradient(120deg,#03091af7,#090d24dd);border:1px solid #89daea55}\n.rm .zone:after,.rm .zone:before{display:none}\n.rm .zone h1{font-size:clamp(44px,5.1vw,74px);text-shadow:0 3px #11263d,0 0 26px #51f6d324;line-height:1.08;margin:14px 0}\n.rm .zone .dim-tag{display:inline-flex;background:none;border:0;box-shadow:none;color:#baff53;padding:0;font:700 12px monospace;letter-spacing:1.8px;transform:none}\n.rm.starHome .zone[data-area=inicio]{background:linear-gradient(120deg,#040a1b52,#0c183889);box-shadow:inset 0 0 90px #367aac12,0 20px 60px #0005;padding:clamp(18px,2.5vw,34px)}\n.starHome .hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:0}.rm .zone .hero>.portrait{flex-basis:100%;margin-inline:auto}\n.starHome .hero-text{text-align:center}\n.rm.starHome .zone h1{color:#edffff;margin:10px 0 4px}\n.rm .hero .subtitle{font:400 clamp(16px,1.55vw,21px) Fredoka,sans-serif;color:#b8d9ed;margin:0 0 16px}\n.rm .zone .deck{background:none;padding:0}\n.rm .zone .starMap{margin:0 auto;aspect-ratio:1.18;max-width:550px;background:radial-gradient(ellipse,#42e5b21c,transparent 70%)}\n.rm .starMap a{font-size:clamp(13px,3.2cqw,17px);gap:8px}\n.rm .starMap a span{padding:4px 12px;border:1px solid #72cee461;box-shadow:0 3px 10px #0007}\n.rm .starMap a i,.rm .starMap a:nth-of-type(4) i{width:13cqw;box-shadow:inset 2px 2px 6px #ddffff90,inset -7px -6px 12px #0009,0 0 24px #63ddff55}\n.rm .starMap a:nth-of-type(4) i{background:radial-gradient(circle at 30% 22%,#fff7,transparent 38%,#0008 82%),var(--surface) center/cover;filter:hue-rotate(80deg)}\n.rm .starMap .mapSwirl{position:absolute;width:23%;left:38.5%;top:50%;transform:translateY(-50%);aspect-ratio:1;filter:drop-shadow(0 0 14px #7dff4499);pointer-events:auto;background:none;border:0;border-radius:50%;padding:0;cursor:pointer;box-shadow:none}\n.mapSwirl svg{animation:swirl137 30s linear infinite}\n@keyframes swirl137{to{transform:rotate(360deg)}}\n.rm .deck .place{font-size:15px;color:#c4dcec}\n.rm .portrait{max-width:300px}\n.rm .portrait .phone{height:495px;box-shadow:0 0 0 2px #182130,0 0 0 4px #81b7c0,inset 0 0 0 2px #51545a,0 18px 50px #010514,0 0 65px #32eec62b}\n.rm .phone .inside{padding:32px 14px 10px}\n.rm .phone .inside .avatar{aspect-ratio:1;border:1px solid #bdfff980;margin-bottom:19px}\n.rm .portrait>button{font-size:14px;padding:9px 12px;margin:8px 4px 0}\n.rm .portrait>button.go{display:block;margin:14px auto 0}\n.rm .portrait>button:not(.go){background:none;border:0;box-shadow:none;color:#bbd3e4}\n.rm .portrait>button:not(.go):hover{color:#baff53}\n.rm .scene article,.rm .hero-text>section:not(.atlas):not(.zone){border-radius:22px;background:#060e21da;padding:clamp(16px,2vw,30px);border:1px solid #7edef333;margin:16px 0}\n.rm .scene .place,.rm .bio,.rm .scene p{color:#dceaf7;line-height:1.65}\n.rm .scene .place{border-left:3px solid #acef5c;padding-left:16px}\n.rm .planets button{transition:transform .2s,background .2s}\n.rm .planets button:hover{transform:translateY(-4px);border-color:#acff60}\n.rm :is(a,button,input,canvas):focus-visible{outline:3px solid #e3ff7d;outline-offset:4px}\n.rm .landingNote{display:block;text-align:center}\n@media(max-width:840px){\n.starHome .hero{grid-template-columns:minmax(0,1fr)}\n.rm{padding:16px 4vw 42px}\n.rm .zone{padding:16px}\n.rm .zone .starMap{aspect-ratio:.98}\n.rm .starMap a span{padding:4px 7px}\n.rm .starMap a i,.rm .starMap a:nth-of-type(4) i{width:15cqw}\n.rm .zone h1{font-size:clamp(36px,9vw,56px)}\n.rm .zone .dim-tag{font-size:10px;letter-spacing:1px}\n.rm .jump a{font-size:15px;padding:10px}\n.rm .atlas h2{font-size:clamp(30px,8vw,52px)}\n.rm .portrait{max-width:min(94%,288px)}\n}\n@media(prefers-reduced-motion:reduce){.rm *,.rm *:before,.rm *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}\n"}
       </style>
       <PortalFX />
       <div className="wrap" style={{ "--accent": accent }}>
@@ -1810,7 +1761,7 @@ export default function Portfolio() {
                 <Settings profile={profile} save={save} page={page} />
               )}
             </div>
-            {page <= 1 && <Phone profile={profile} update={update} />}
+            {page <= 1 && <ProfileControls profile={profile} update={update} />}
           </header>
           <p role="status">{notice}</p>
         </section>
